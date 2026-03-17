@@ -1,0 +1,87 @@
+\chapter{Isotope Fractionation Mathematics}
+\label{app:isotope_math}
+
+\section{The Bigeleisen--Mayer Equation}
+
+The equilibrium constant for an isotope exchange reaction can be expressed in terms of reduced partition function ratios (RPFRs) \cite{Bigeleisen1947, Urey1947}:
+
+\begin{equation}
+    \frac{s}{s'} f = \prod_i \frac{u_i'}{u_i} \cdot \frac{e^{-u_i'/2}}{e^{-u_i/2}} \cdot \frac{1 - e^{-u_i}}{1 - e^{-u_i'}}
+\end{equation}
+
+where $u_i = h\nu_i / (\kB T)$, $\nu_i$ are the vibrational frequencies, primed quantities refer to the heavy isotopologue, and $s/s'$ is the symmetry number ratio.
+
+\section{Rayleigh Distillation Derivation}
+
+Consider a reservoir of water vapor with initial isotope ratio $R_0$.
+As condensation proceeds, the condensate is enriched in the heavy isotope by the fractionation factor $\alpha$:
+
+\begin{equation}
+    R_{\text{condensate}} = \alpha \cdot R_{\text{vapor}}
+\end{equation}
+
+Mass balance requires:
+\begin{equation}
+    d(N \cdot R) = R_{\text{condensate}} \cdot dN_{\text{condensate}}
+\end{equation}
+
+where $N$ is the number of moles of vapor remaining.
+Since $dN_{\text{condensate}} = -dN$:
+
+\begin{equation}
+    N \, dR + R \, dN = -\alpha R \, dN
+\end{equation}
+
+Rearranging:
+\begin{equation}
+    \frac{dR}{R} = -(\alpha - 1) \frac{dN}{N}
+\end{equation}
+
+Integrating from the initial state $(R_0, N_0)$ to $(R, N)$:
+\begin{equation}
+    \ln\frac{R}{R_0} = (\alpha - 1) \ln\frac{N}{N_0} = (\alpha - 1) \ln f
+\end{equation}
+
+where $f = N/N_0$ is the remaining fraction.
+Therefore:
+\begin{equation}
+    \boxed{R = R_0 \cdot f^{(\alpha - 1)}}
+\end{equation}
+
+In delta notation:
+\begin{equation}
+    \delta_{\text{remaining}} = \left(1 + \frac{\delta_0}{1000}\right) f^{(\alpha-1)} \times 1000 - 1000
+\end{equation}
+
+\section{Temperature Dependence of Fractionation Factors}
+
+For \textbf{oxygen-18} (liquid--vapor), Horita \& Wesolowski \cite{HoritaWesolowski1994}:
+\begin{equation}
+    10^3 \ln\alpha_{^{18}\text{O}}^{l-v} = -7.685 + \frac{6.7123 \times 10^3}{T} - \frac{1.6664 \times 10^6}{T^2} + \frac{0.35041 \times 10^9}{T^3}
+\end{equation}
+
+For \textbf{oxygen-18} (ice--vapor), Majoube \cite{Majoube1971}:
+\begin{equation}
+    \ln\alpha_{^{18}\text{O}}^{s-v} = \frac{11.839}{T} - 0.028224
+\end{equation}
+
+For \textbf{deuterium} (liquid--vapor), Horita \& Wesolowski \cite{HoritaWesolowski1994}:
+\begin{equation}
+    10^3 \ln\alpha_{\text{D}}^{l-v} = 1158.8 \frac{T^3}{10^{12}} - 1620.1 \frac{T^2}{10^9} + 794.84 \frac{T}{10^6} - 161.04 + \frac{2.9992 \times 10^9}{T^3}
+\end{equation}
+
+\section{The Global Meteoric Water Line}
+
+Craig \cite{Craig1961} established the empirical relationship:
+\begin{equation}
+    \delta\text{D} = 8 \times \delta^{18}\text{O} + 10 \quad [\permil]
+\end{equation}
+
+The slope of 8 approximates the ratio of equilibrium fractionation factors:
+\begin{equation}
+    \frac{\alpha_D - 1}{\alpha_{^{18}\text{O}} - 1} \approx 8
+\end{equation}
+
+at temperatures typical of global mean evaporation ($\sim$25\degC).
+
+The intercept of $+10$~\permil{} is the global mean deuterium excess ($\dex$), reflecting kinetic effects during oceanic evaporation \cite{MerlivatJouzel1979}.

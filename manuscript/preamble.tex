@@ -1,0 +1,146 @@
+% Preamble for The Hydrogen Bond Continuum
+% Scientific monograph — publication-quality typesetting
+
+\documentclass[11pt, a4paper, twoside]{book}
+
+% === ENCODING AND FONTS ===
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}           % Latin Modern fonts
+\usepackage{microtype}          % Microtypographic refinements
+
+% === LANGUAGE ===
+\usepackage[english]{babel}
+
+% === PAGE LAYOUT ===
+\usepackage[
+    top=2.5cm,
+    bottom=2.5cm,
+    inner=3cm,
+    outer=2.5cm,
+    headheight=14pt,
+]{geometry}
+
+% === MATHEMATICS ===
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}                % Bold math symbols
+
+% === GRAPHICS AND FIGURES ===
+\usepackage{graphicx}
+\usepackage[dvipsnames,svgnames]{xcolor}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathmorphing}
+
+% === TABLES ===
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+
+% === BIBLIOGRAPHY ===
+\usepackage[
+    backend=biber,
+    style=numeric-comp,
+    sorting=none,
+    maxnames=6,
+    minnames=3,
+    doi=true,
+    url=false,
+    isbn=false,
+]{biblatex}
+\addbibresource{bibliography.bib}
+
+% === CROSS-REFERENCES AND HYPERLINKS ===
+\usepackage[
+    colorlinks=true,
+    linkcolor=NavyBlue,
+    citecolor=ForestGreen,
+    urlcolor=RoyalBlue,
+    bookmarks=true,
+]{hyperref}
+\usepackage{cleveref}
+
+% === HEADERS AND FOOTERS ===
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\textit{\leftmark}}
+\fancyhead[RO]{\small\textit{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === CHAPTER STYLING ===
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+    {\normalfont\huge\bfseries\color{NavyBlue}}
+    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{40pt}
+
+% === CODE LISTINGS ===
+\usepackage{listings}
+\lstset{
+    basicstyle=\small\ttfamily,
+    keywordstyle=\color{NavyBlue}\bfseries,
+    commentstyle=\color{ForestGreen}\itshape,
+    stringstyle=\color{BrickRed},
+    breaklines=true,
+    frame=single,
+    frameround=tttt,
+    backgroundcolor=\color{gray!5},
+}
+
+% === CHEMICAL NOTATION ===
+\usepackage[version=4]{mhchem}  % For \ce{H2O}, \ce{^{18}O}, etc.
+\usepackage{siunitx}           % SI units
+\sisetup{
+    per-mode=symbol,
+    separate-uncertainty=true,
+}
+
+% === CUSTOM COMMANDS ===
+% Isotope notation
+\newcommand{\dO}{\ensuremath{\delta^{18}\text{O}}}
+\newcommand{\dD}{\ensuremath{\delta\text{D}}}
+\newcommand{\dex}{\ensuremath{d\text{-excess}}}
+\newcommand{\permil}{\ensuremath{\text{\textperthousand}}}
+
+% Water molecules
+\newcommand{\water}{\ce{H2O}}
+\newcommand{\heavywater}{\ce{D2O}}
+\newcommand{\HDO}{\ce{HDO}}
+\newcommand{\Hwater}{\ce{H2^{18}O}}
+
+% Physical quantities
+\newcommand{\kB}{k_{\text{B}}}
+\newcommand{\NA}{N_{\text{A}}}
+
+% Fractionation
+\newcommand{\alphaf}{\ensuremath{\alpha}}
+\newcommand{\lnalpha}{\ensuremath{\ln\alpha}}
+
+% H-bond
+\newcommand{\Hbond}{H-bond}
+\newcommand{\OHO}{\ce{O-H...O}}
+
+% Temperature conversion
+\newcommand{\degC}{\ensuremath{^{\circ}\text{C}}}
+
+% === MARGIN NOTES ===
+\usepackage{marginnote}
+
+% === EPIGRAPHS ===
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.6\textwidth}
+
+% === GLOSSARY SUPPORT ===
+\usepackage{nomencl}
+\makenomenclature
+
+% === TABLE OF CONTENTS DEPTH ===
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}

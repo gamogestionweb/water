@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "The Hydrogen Bond Continuum: Emergent Cross-Scale Patterns in Water from Quantum Mechanics to Planetary Climate"
+message: "If you use this work, please cite it as below."
+type: dataset
+authors:
+  - name: "Water Science Research Project"
+    website: "https://github.com/gamogestionweb/water"
+repository-code: "https://github.com/gamogestionweb/water"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-03-17"
+keywords:
+  - water
+  - hydrogen bond
+  - quantum effects
+  - paleoclimatology
+  - isotope fractionation
+  - anomalous properties
+  - origin of life
+  - climate change
+  - computational chemistry
+  - cross-scale analysis
+abstract: >-
+  A rigorous scientific monograph and computational repository that traces
+  the hydrogen bond as a unifying thread across all scales of water science:
+  from nuclear quantum effects and proton tunneling, through the 70+
+  anomalous properties of bulk water, to isotope paleoclimatology and
+  future climate projections. All claims are supported exclusively by
+  peer-reviewed literature. The novel contribution lies in the systematic
+  cross-scale synthesis, revealing emergent patterns invisible when these
+  fields are studied in isolation.

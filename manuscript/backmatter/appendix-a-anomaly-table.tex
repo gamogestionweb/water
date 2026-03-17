@@ -1,0 +1,45 @@
+\chapter{Complete Table of Water Anomalies}
+\label{app:anomalies}
+
+The following table catalogs the anomalous properties of water analyzed in this work.
+Each anomaly is classified by category and linked to its root cause in the hydrogen bond network dependency graph (\cref{ch:anomalies}).
+
+\begin{longtable}{clp{5.5cm}p{4cm}}
+\toprule
+\textbf{ID} & \textbf{Category} & \textbf{Anomaly} & \textbf{Root Dependency} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Category} & \textbf{Anomaly} & \textbf{Root Dependency} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+T1 & Thermo. & Density maximum at 3.98\degC & S1 (tetrahedral network) \\
+T2 & Thermo. & Ice less dense than liquid & S1 \\
+T3 & Thermo. & High heat capacity ($C_p = 4181$ J/(kg$\cdot$K)) & S1 \\
+T4 & Thermo. & High surface tension (72.0 mN/m) & S1 \\
+T5 & Thermo. & Anomalously high boiling point (100\degC) & S1 \\
+T6 & Thermo. & High latent heat of vaporization & S1, T5 \\
+T7 & Thermo. & High latent heat of fusion & S1, T2 \\
+T8 & Thermo. & Compressibility minimum at 46\degC & S2 \\
+T9 & Thermo. & Negative thermal expansion below 4\degC & S1 \\
+T10 & E.M. & High dielectric constant ($\varepsilon = 78.4$) & S1 \\
+S1 & Struct. & Tetrahedral H-bond network & \textbf{ROOT} \\
+S2 & Struct. & Two structural motifs (HDL/LDL) & S1 \\
+S3 & Struct. & Coordination increases with $T$ & S1, S2 \\
+D1 & Dynamic & Viscosity minimum under pressure & S1 \\
+D2 & Dynamic & Fast diffusion for its viscosity & D1, S1 \\
+D3 & Dynamic & Diffusion increases with pressure & D1 \\
+P1 & Phase & $\geq$20 crystalline ice phases & S1 \\
+P2 & Phase & Liquid--liquid critical point & S2 \\
+P3 & Phase & Superionic ice XVIII & P1, Q3 \\
+Q1 & Quantum & Competing nuclear quantum effects & --- \\
+Q2 & Quantum & Large H/D isotope effects & Q1 \\
+Q3 & Quantum & Proton tunneling in ice & Q1 \\
+I1 & Isotopic & Fractionation records temperature & Q1, Q2 \\
+E1 & E.M. & High refractive index & S1 \\
+E2 & E.M. & Microwave absorption anomaly & S1 \\
+V1 & Solvent & Universal solvent properties & T10, S1 \\
+V2 & Solvent & Hydrophobic effect & S1 \\
+\end{longtable}

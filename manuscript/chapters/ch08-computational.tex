@@ -1,0 +1,100 @@
+\chapter{Computational Water Science}
+\label{ch:computational}
+
+\section{The Computational Challenge of Water}
+
+Accurately simulating water is one of the grand challenges of computational physics and chemistry.
+The difficulty arises from water's intermediate position between simplicity and complexity:
+\begin{itemize}
+    \item The molecule is small (3 atoms), but its properties are dominated by many-body cooperative effects that cannot be decomposed into pairwise interactions.
+    \item The hydrogen bond is relatively weak ($\sim$23~kJ/mol), requiring thermal sampling of billions of configurations.
+    \item Nuclear quantum effects (zero-point energy, tunneling) are non-negligible, requiring quantum treatment of the nuclei.
+    \item The electronic structure is sensitive to the molecular environment, requiring high-level quantum chemistry or density functional theory.
+\end{itemize}
+
+\section{Classical Water Models}
+
+The simplest approach to simulating water uses empirical force fields: fixed-charge, rigid-body models with pairwise Coulomb and Lennard-Jones interactions.
+
+Models such as TIP3P, SPC/E, TIP4P/2005, and TIP5P have been enormously useful, but each captures only a subset of water's properties.
+No classical pairwise model can simultaneously reproduce the density maximum, diffusion coefficient, dielectric constant, and phase diagram to experimental accuracy.
+
+The fundamental limitation is that pairwise models cannot capture hydrogen bond cooperativity---the many-body enhancement of hydrogen bond strength along chains and networks.
+
+\section{Ab Initio Molecular Dynamics}
+
+Ab initio molecular dynamics (AIMD) computes interatomic forces from the electronic Schr\"odinger equation at each timestep, eliminating the need for empirical parameters.
+
+The most common approach uses density functional theory (DFT) within either the Born--Oppenheimer or Car--Parrinello frameworks.
+AIMD naturally captures many-body effects, polarization, and charge transfer.
+
+However, AIMD for water faces significant challenges:
+\begin{itemize}
+    \item Standard GGA functionals (PBE, BLYP) over-structure liquid water.
+    \item Dispersion corrections (DFT-D3, vdW-DF) are essential \cite{Morawietz2016}.
+    \item The SCAN meta-GGA functional significantly improves water structure and dynamics.
+    \item System sizes are limited to $\sim$64--256 molecules, and timescales to $\sim$10--100~ps.
+\end{itemize}
+
+\section{Many-Body Potentials}
+
+A middle ground between empirical and ab initio approaches is provided by many-body interaction potentials that systematically decompose the total energy:
+\begin{equation}
+    E = \sum_i E_1(i) + \sum_{i<j} E_2(i,j) + \sum_{i<j<k} E_3(i,j,k) + \cdots
+\end{equation}
+
+The MB-pol potential \cite{Babin2013} fits each term to high-level quantum chemistry calculations (CCSD(T)/CBS for dimers, MP2 for trimers) and achieves remarkable accuracy across the phase diagram, including the correct prediction of the density maximum, diffusion coefficient, and several ice phases.
+
+\section{Machine Learning Potentials: A Revolution}
+
+Machine learning interatomic potentials (MLIPs) represent a paradigm shift in water simulation \cite{Zhang2018}.
+These methods:
+
+\begin{enumerate}
+    \item Train a neural network on a database of DFT (or higher-level) energies and forces.
+    \item Learn the mapping from local atomic environment to energy contribution.
+    \item Achieve DFT-level accuracy at a cost comparable to classical force fields.
+    \item Scale linearly with system size ($O(N)$), enabling million-atom simulations.
+\end{enumerate}
+
+\subsection{Deep Potential Molecular Dynamics (DPMD)}
+
+Zhang et al.\ \cite{Zhang2018} introduced the Deep Potential framework, which uses a deep neural network to represent the potential energy surface.
+The key innovation is the symmetry-preserving descriptor of the local atomic environment, which ensures that the learned potential is automatically invariant under translation, rotation, and permutation of identical atoms.
+
+Applied to water, DPMD achieves the accuracy of AIMD at a cost $10^4$--$10^5$ times lower, enabling:
+\begin{itemize}
+    \item Nanosecond-scale simulations of liquid water
+    \item Large-scale simulations ($>$10,000 molecules) capturing long-range correlations
+    \item Systematic studies of temperature and pressure dependence
+\end{itemize}
+
+\subsection{Ab Initio Thermodynamics of Water}
+
+Cheng et al.\ \cite{Cheng2019} combined machine learning potentials with thermodynamic integration to compute the phase diagram of water from first principles.
+Their calculation predicted the melting point of ice Ih to within 2~K of experiment---a landmark achievement that validates the ability of DFT-based approaches to capture water's anomalies quantitatively.
+
+\section{Path Integral Methods for Nuclear Quantum Effects}
+
+Path integral molecular dynamics (PIMD) treats the quantum nature of the nuclei by mapping the quantum system onto a ring polymer of $P$ classical replicas connected by harmonic springs.
+In the limit $P \to \infty$, this exactly reproduces the quantum mechanical partition function.
+
+PIMD with machine learning potentials provides, for the first time, computationally affordable access to simulations that capture \emph{both} many-body electronic effects \emph{and} nuclear quantum effects simultaneously.
+This is the computational ``telescope'' needed to study the competing quantum effects principle across the full phase diagram.
+
+\section{Machine Learning for Climate Science}
+
+The computational revolution extends beyond molecular simulation.
+Machine learning is increasingly used in climate science to:
+\begin{itemize}
+    \item \textbf{Emulate climate models}: Neural network emulators can reproduce the output of expensive general circulation models at a fraction of the cost.
+    \item \textbf{Improve parameterizations}: ML-based parameterizations of cloud microphysics, convection, and precipitation improve the representation of the water cycle in climate models.
+    \item \textbf{Downscale projections}: Statistical downscaling using neural networks translates coarse-resolution global projections into high-resolution regional predictions.
+\end{itemize}
+
+\section{Bridging Scales Computationally}
+
+Machine learning potentials bridge the fundamental gap in water science: between quantum-mechanical accuracy (necessary to capture nuclear quantum effects, hydrogen bond cooperativity, and isotope fractionation) and large-scale, long-timescale simulation (necessary to observe network dynamics, phase behavior, and emergent properties).
+
+This computational convergence is a key theme of the cross-scale synthesis in \cref{ch:synthesis}.
+For the first time, it is possible to trace the consequences of quantum mechanics---through the hydrogen bond---to macroscopic, measurable properties using a single, consistent computational framework.
